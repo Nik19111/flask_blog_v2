@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Дневник программиста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Дневник программиста</h1>
+        <nav class="site-nav">
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('add_note') }}">Добавить запись</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        {% block content %}
+        <section class="notes">
+            <h2>Мои записи</h2>
+            {% for note in notes %}
+            <article class="note">
+                <h3>{{ note["title"] }}</h3>
+                <p class="note-text">{{ note["text"] }}</p>
+                <span class="note-meta">Объём записи: {{ note["words"] }} слов</span>
+            </article>
+            {% endfor %}
+        </section>
+
+        <section class="topics">
+            <h2>Таблица тем</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Показатель</th>
+                        {% for topic in topics %}<th>{{ topic }}</th>{% endfor %}
+                    </tr>
+                    {% for row_name, values in progress.items() %}
+                    <tr>
+                        <th class="row-name">{{ row_name }}</th>
+                        {% for value in values %}<td>{{ value if value else "—" }}</td>{% endfor %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </section>
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">© 2026, Дневник программиста</footer>
+</body>
+</html>

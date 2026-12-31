@@ -1,0 +1,27 @@
+{% extends "index.html" %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Новая запись в дневник</h2>
+    <form method="POST" action="{{ url_for('add_note') }}">
+        <label for="title">Заголовок записи</label>
+        <input type="text" id="title" name="title" placeholder="О чём запись?" required>
+
+        <label for="text">Текст записи</label>
+        <textarea id="text" name="text" rows="5" placeholder="Как прошёл день в коде?" required></textarea>
+
+        <label for="words">Планируемый объём: <output id="words-out">120</output> слов</label>
+        <input type="range" id="words" name="words" min="20" max="500" step="10" value="120">
+
+        <button type="submit">Добавить запись</button>
+    </form>
+</section>
+
+<script>
+    var words = document.getElementById("words");
+    var out = document.getElementById("words-out");
+    words.addEventListener("input", function () {
+        out.textContent = words.value;
+    });
+</script>
+{% endblock %}
